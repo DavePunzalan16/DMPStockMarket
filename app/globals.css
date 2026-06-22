@@ -3,6 +3,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================================
+   THEME INLINE — maps Tailwind CSS vars to shadcn tokens
+   ============================================================ */
 @theme inline {
   /* Base semantic tokens */
   --color-background:                   var(--background);
@@ -142,24 +145,24 @@
   --popover:                    #212328;
   --popover-foreground:         #CCDADC;
 
-  --primary:                    #FDD458;  
+  --primary:                    #FDD458;   
   --primary-foreground:         #050505;
 
-  --secondary:                  #30333A;  
+  --secondary:                  #30333A; 
   --secondary-foreground:       #CCDADC;
 
   --muted:                      #30333A;
   --muted-foreground:           #9095A1;   
 
-  --accent:                     #0FEDBE;   
+  --accent:                     #0FEDBE;  
   --accent-foreground:          #050505;
 
-  --destructive:                #FF495B;   
+  --destructive:                #FF495B;  
   --destructive-foreground:     #ffffff;
 
   --border:                     #30333A;   
   --input:                      #30333A;
-  --ring:                       #FDD458;  
+  --ring:                       #FDD458;   
   
   --chart-1:                    #0FEDBE;
   --chart-2:                    #5862FF;
@@ -238,12 +241,12 @@
     color: var(--foreground);
   }
 }
-
 @layer utilities {
 
+  /* ── Scrollbar: hide by default, reveal on hover ── */
   .scrollbar-hide-default {
-    scrollbar-width: none;            
-    -ms-overflow-style: none;      
+    scrollbar-width: none;            /* Firefox */
+    -ms-overflow-style: none;         /* IE / Edge */
   }
   .scrollbar-hide-default::-webkit-scrollbar {
     width: 6px;
@@ -258,7 +261,7 @@
     transition: background-color 0.3s ease;
   }
   .scrollbar-hide-default:hover {
-    scrollbar-color: #30333A transparent;   
+    scrollbar-color: #30333A transparent;   /* Firefox */
   }
   .scrollbar-hide-default:hover::-webkit-scrollbar-thumb {
     background-color: #30333A;
@@ -267,6 +270,7 @@
     background-color: #9095A1;
   }
 
+  /* ── Thin styled scrollbar (always visible) ── */
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: #30333A transparent;
@@ -286,26 +290,31 @@
     background-color: #9095A1;
   }
 
+  /* ── Typography helpers ── */
   .text-balance   { text-wrap: balance; }
   .text-pretty    { text-wrap: pretty; }
 
+  /* ── Flex / layout shortcuts ── */
   .flex-center  { @apply flex items-center justify-center; }
   .flex-between { @apply flex items-center justify-between; }
   .flex-col-center { @apply flex flex-col items-center justify-center; }
 
+  /* ── Signalist glass card ── */
   .glass-card {
-    background: rgba(33, 35, 40, 0.72);        
+    background: rgba(33, 35, 40, 0.72);          /* gray-700 at 72% */
     backdrop-filter: blur(12px) saturate(140%);
     -webkit-backdrop-filter: blur(12px) saturate(140%);
-    border: 1px solid rgba(48, 51, 58, 0.6);    
+    border: 1px solid rgba(48, 51, 58, 0.6);     /* gray-600 at 60% */
     border-radius: var(--radius);
   }
 
-  .text-positive  { color: #0FEDBE; } 
-  .text-negative  { color: #FF495B; }  
+  /* ── Positive / Negative ticker colours ── */
+  .text-positive  { color: #0FEDBE; }   /* teal-400 */
+  .text-negative  { color: #FF495B; }   /* red-500  */
   .bg-positive    { background-color: rgba(15, 237, 190, 0.12); }
   .bg-negative    { background-color: rgba(255, 73, 91,  0.12); }
 
+  /* ── Gradient text (hero / brand) ── */
   .gradient-text {
     background: linear-gradient(135deg, #FDD458 0%, #0FEDBE 100%);
     -webkit-background-clip: text;
@@ -313,12 +322,14 @@
     background-clip: text;
   }
 
+  /* ── Yellow CTA glow ── */
   .glow-primary {
     box-shadow:
       0 0 0 1px rgba(253, 212, 88, 0.3),
       0 4px 24px rgba(253, 212, 88, 0.2);
   }
-  
+
+  /* ── Animate fade-in-up (pairs with tw-animate-css) ── */
   .animate-fade-in-up {
     animation: fadeInUp 0.4s ease both;
   }
@@ -328,7 +339,44 @@
     to   { opacity: 1; transform: translateY(0);    }
   }
 
+  /* ── Reduced-motion safety ── */
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-in-up { animation: none; }
+  }
+
+  /* ── Layout utilities ── */
+  .container {
+    @apply mx-auto max-w-screen-2xl px-4 md:px-6 lg:px-8;
+  }
+
+  /* ── Yellow CTA button ── */
+  .yellow-btn {
+    @apply h-12 cursor-pointer bg-linear-to-b from-yellow-400 to-yellow-500
+           hover:from-yellow-500 hover:to-yellow-400
+           text-gray-900 font-semibold rounded-lg
+           transition-all duration-200 px-6;
+  }
+
+  /* ── Home page layout ── */
+  .home-wrapper {
+    @apply text-gray-400 flex-col gap-4 md:gap-10 items-center sm:items-start;
+  }
+
+  .home-section {
+    @apply w-full gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  /* ── Header ── */
+  .header {
+    @apply z-50 w-full h-17.5 bg-gray-800;
+  }
+
+  .header-wrapper {
+    @apply flex justify-between items-center px-6 py-4 text-gray-500;
+  }
+
+  /* ── Auth layout ── */
+  .auth-layout {
+    @apply flex flex-col justify-between lg:flex-row h-screen bg-gray-900 relative overflow-hidden;
   }
 }
